@@ -1,0 +1,22 @@
+flowchart TB
+    subgraph PHYS["Physical Memory (40 KB – LSI‑11 baseline)"]
+        direction LR
+        K["Kernel Space<br/>16 KB (0x0000–0x3FFF)"]
+        U["User Space<br/>24 KB (0x4000–0x9FFF)"]
+    end
+
+    subgraph KERNEL["Kernel Internals"]
+        direction TB
+        POP["<b>POP – Process Object Pool</b><br/>• proc[3] table<br/>• cpid (current PID)<br/>• 1:1 PID ↔ swap slot<br/>• fork() pushes parent<br/>• exit() pops child"]
+        SOL["<b>SOL – Swap Out Layer</b><br/>• swap slots[2] on floppy<br/>• stack-like LIFO discipline<br/>• push = swap out parent<br/>• pop = reload parent<br/>• u-area saved in slot"]
+        POP -->|"proc[].p_slot"| SOL
+        SOL -->|"reload(cpid)"| POP
+    end
+
+    K --> KERNEL
+    KERNEL --> U
+
+    U -->|"active process<br/>(only one ever in core)"| CPU["CPU (PDP‑11 / LSI‑11)"]
+
+    style POP fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style SOL fill:#fff3e0,stroke:#e65100,stroke-width:2px

@@ -1,0 +1,44 @@
+# CORPUS.yaml — Conductor corpus policy
+corpus_version: 1
+sources:
+  - id: kenney-platformer
+    tier: A
+    license: CC0
+    url: https://kenney.nl/assets/platformer-pack-redux
+    contributes: [art, tilesets, ui]
+    ship_weights: true
+
+  - id: doom-shareware
+    tier: A
+    license: "id-Software / GPL"
+    url: https://github.com/id-Software/DOOM
+    contributes: [logic, level]
+    ship_weights: true
+
+  - id: love-demos
+    tier: A
+    license: MIT
+    url: https://love2d.org/wiki/Category:Demos
+    contributes: [logic, motion, ui]
+    ship_weights: true
+
+  - id: nethack
+    tier: A
+    license: NetHack General Public License
+    url: https://github.com/NetHack/NetHack
+    contributes: [logic, level]
+    ship_weights: true
+
+  - id: my-personal-recordings
+    tier: B
+    license: personal-use
+    url: local
+    contributes: [motion, timing]
+    ship_weights: false
+
+  - id: my-own-platformer
+    tier: A
+    license: MIT
+    url: local
+    contributes: [logic, level, art, audio]
+    ship_weights: true

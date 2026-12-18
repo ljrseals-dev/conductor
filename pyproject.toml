@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conductor"
+version = "0.1.0"
+description = "Offline AI video-game maker — train and synthesize playable games from Tier-A (homebrew, open-source, public-domain) data"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Conductor contributors" }]
+dependencies = [
+    "numpy>=1.26",
+    "torch>=2.2",
+    "h5py>=3.10",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.4",
+    "tqdm>=4.66",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.3"]
+godot = []  # external
+
+[project.scripts]
+conductor = "conductor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["conductor*"]
